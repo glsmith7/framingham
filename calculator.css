@@ -1,0 +1,15 @@
+#risk {font-size:1.65rem; line-height:1.2; color:#075e59}
+
+#details,#guidance {margin:0;padding-left:1.4rem}
+.right-column {display:grid; gap:16px; min-width:0}
+#guidance li {margin-bottom:8px}
+#nnt {border-bottom:1px solid #cad8dc;padding-bottom:10px}
+.source {font-size:.72rem;white-space:nowrap}
+.clinical label {font-size:.9rem}
+.clinical .factor {margin-top:10px}
+.clinical .factor label {display:inline}
+
+.pair {margin-top:12px}
+.pair > div {min-width:0}
+input {min-width:0}
+#category {font-weight:700}
