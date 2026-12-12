@@ -47,6 +47,17 @@
 <p class="hint">Before age 55 in a male relative or 65 in a female relative. CCS applies the family history adjustment at ages 30–59 in people without diabetes.</p>
 <label for="disease">Established atherosclerotic disease</label>
 <select id="disease"><option value="">None entered</option><option value="coronary">Coronary artery disease</option><option value="other">Other ASCVD</option></select>
+<div class="clinical">
+<div class="factor"><label for="tg">Triglycerides (mmol/L, optional)</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2021/10/CCS-Dyslipidemia-At-A-Glance-.pdf" target="_blank" rel="noreferrer" aria-label="See source for Triglyceride thresholds">see source</a></div><input id="tg" type="number" min="0.01" max="100" step="0.01">
+<div class="pair">
+<div><label for="lpa">Lp(a), optional</label><input id="lpa" type="number" min="0" step="any"></div>
+<div><label for="lpa-unit">Lp(a) units</label><select id="lpa-unit"><option value="nmol/L">nmol/L</option><option value="mg/dL">mg/dL</option></select></div>
+</div>
+<div class="pair pair-bottom">
+<div><label for="cac">Coronary artery calcium (AU)</label><input id="cac" type="number" min="0" step="any"></div>
+<div><label for="hscrp">hsCRP (mg/L)</label><input id="hscrp" type="number" min="0" step="any"></div>
+</div>
+</div>
 <details class="clinical" id="guideline-factors">
 <summary>Additional factors for guideline interpretation</summary>
 <div class="factor"><label><input id="fh" type="checkbox" style="width:auto"> Familial hypercholesterolemia</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2021/10/CCS-Dyslipidemia-At-A-Glance-.pdf" target="_blank" rel="noreferrer" aria-label="See source for Familial hypercholesterolemia">see source</a></div>
@@ -59,20 +70,11 @@
 <div class="factor"><label><input id="impaired-glucose" type="checkbox" style="width:auto"> Impaired fasting glucose</label></div>
 <div class="factor"><label><input id="high-waist" type="checkbox" style="width:auto" aria-describedby="waist-thresholds"> Increased waist circumference</label></div>
 <p class="hint" id="waist-thresholds">Common Canadian adult cutoffs: men ≥102 cm, women ≥88 cm. Lower cutoffs may apply depending on ethnicity. <a class="source" href="https://obesitycanada.ca/wp-content/uploads/2025/03/6-Canadian-Adult-Obesity-CPG-Obesity-Assessment.pdf#page=5" target="_blank" rel="noreferrer" aria-label="See source for waist circumference cutoffs">see source</a></p>
-<div class="pair">
-<div><label for="lpa">Lp(a), optional</label><input id="lpa" type="number" min="0" step="any"></div>
-<div><label for="lpa-unit">Lp(a) units</label><select id="lpa-unit"><option value="nmol/L">nmol/L</option><option value="mg/dL">mg/dL</option></select></div>
-</div>
-<div class="pair pair-bottom">
-<div><label for="cac">Coronary artery calcium (AU)</label><input id="cac" type="number" min="0" step="any"></div>
-<div><label for="hscrp">hsCRP (mg/L)</label><input id="hscrp" type="number" min="0" step="any"></div>
-</div>
 <div class="factor"><label><input id="modifier" type="checkbox" style="width:auto"> Other qualifying CCS risk modifier</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for Other qualifying CCS risk modifiers">see source</a></div>
 <div class="factor"><label><input id="on-statin" type="checkbox" style="width:auto"> Currently taking a statin</label></div>
 <div class="factor"><label><input id="statin-concern" type="checkbox" style="width:auto"> Reluctance to take an indicated statin, or intolerance limiting treatment</label></div>
 <div class="factor"><label><input id="pregnancy" type="checkbox" style="width:auto"> Pregnant, breastfeeding, or planning pregnancy</label></div>
 <div class="factor"><label><input id="maxstatin" type="checkbox" style="width:auto"> Lipids measured on maximally tolerated statin</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for Maximally tolerated statin and add-on therapy">see source</a></div>
-<div class="factor"><label for="tg">Triglycerides (mmol/L, optional)</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2021/10/CCS-Dyslipidemia-At-A-Glance-.pdf" target="_blank" rel="noreferrer" aria-label="See source for Triglyceride thresholds">see source</a></div><input id="tg" type="number" min="0.01" max="100" step="0.01">
 </details>
 <div class="actions"><button type="submit">Calculate</button><button type="reset">Clear</button></div>
 <p id="error" role="alert" hidden></p>
@@ -94,7 +96,7 @@
 <footer>
 <p>Calculations run on this device. The page does not save or transmit your entries. Use at your own risk. This is not a substitute for medical advice or expertise.</p>
 <p>Sources · <a href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf">October 2026 CCS clinical tool</a> · <a href="https://ccs.ca/wp-content/uploads/2024/04/FRS_eng_2024_FNL2-1.pdf">CCS Framingham worksheet</a> · <a href="https://ccs.ca/guideline/2021-lipids/chapter-3-overview-of-the-management-of-dyslipidemia-in-primary-prevention/">CCS lipid guidance</a> · <a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/">Framingham hard coronary heart disease model</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T01:21:45.060Z">Dec 11, 2026, 18:21 MST</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T01:24:23.857Z">Dec 11, 2026, 18:24 MST</time></p>
 </footer>
 </main>
 </div><script defer src="../common-calc-files/v1/export.js"></script>
