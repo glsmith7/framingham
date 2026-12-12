@@ -410,7 +410,19 @@ function calculate() {
   }
 }
 
-form.addEventListener("input", () => {
+const diabetesFactors = [byId("cards"), byId("dmcomp")];
+
+form.addEventListener("input", ({target}) => {
+  if (diabetesFactors.includes(target)) {
+    const diabetes = form.elements.namedItem("diabetes");
+    if (diabetesFactors.some(factor => factor.checked)) {
+      diabetes.value = "yes";
+    } else {
+      for (const option of diabetes) option.checked = false;
+    }
+  } else if (target.matches('input[name="diabetes"][value="no"]') && target.checked) {
+    for (const factor of diabetesFactors) factor.checked = false;
+  }
   if (form.checkValidity()) {
     form.requestSubmit();
   } else {
