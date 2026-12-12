@@ -177,9 +177,11 @@ function generalRisk(p) {
   const diabetes = p.diabetes ? m.diabetes : 0;
   const points = age + tc + hdl + bp + smoking + diabetes;
   const raw = lookup(points,m,">");
-  const modified = p.age <= 59 && !p.diabetes && p.history === "yes";
-  const risk = {...raw, value:raw.value * (modified ? 2 : 1)};
-  return {points, raw, risk, modified, breakdown:[age,tc,hdl,bp,smoking,diabetes]};
+  const familyHistoryEligible = p.age <= 59 && !p.diabetes && p.history === "yes";
+  // The highest worksheet row is a range, not a numeric estimate to double.
+  const modified = familyHistoryEligible && raw.relation !== ">";
+  const risk = modified ? {...raw, value:raw.value * 2} : raw;
+  return {points, raw, risk, modified, familyHistoryEligible, breakdown:[age,tc,hdl,bp,smoking,diabetes]};
 }
 
 function coronaryRisk(p) {
@@ -332,8 +334,17 @@ function renderDetails(p, cvd, chd, nonHdl) {
     [(p.smoking ? "Current smoker" : "No current smoking") + points(4) + " · " + (p.diabetes ? "Diabetes" : "No diabetes") + points(5), cvd && sources.frs],
     ["Non-HDL-C " + amount(nonHdl,"mmol/L") + " · LDL-C " + amount(p.ldl,"mmol/L") + " · ApoB " + amount(p.apob,"g/L")]
   ];
-  if (cvd) details.push([cvd.modified ? "Unmodified CCS risk " + riskText(cvd.raw) + " · doubled for qualifying family history." :
-    "Family history adjustment not applied" + (p.history === "" ? " · history not entered." : "."), sources.frs]);
+  if (cvd) {
+    let familyHistory = "Family history adjustment not applied.";
+    if (p.history === "") familyHistory = "Family history adjustment not applied · history not entered.";
+    if (p.history === "yes" && p.diabetes) familyHistory = "Family history doubling does not apply in diabetes.";
+    if (cvd.familyHistoryEligible) {
+      familyHistory = cvd.modified
+        ? "Unmodified CCS risk " + riskText(cvd.raw) + " · doubled for qualifying family history."
+        : "Qualifying family history increases risk. The CCS table already reports >30% and gives no numeric estimate to double.";
+    }
+    details.push([familyHistory, sources.frs]);
+  }
   if (chd) details.push(["ATP III coronary score · " + chd.points + " points.", sources.coronary]);
   setItems("details", details);
 }
