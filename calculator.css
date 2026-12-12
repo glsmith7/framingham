@@ -13,3 +13,5 @@
 .pair > div {min-width:0}
 input {min-width:0}
 #category {font-weight:700}
+
+#form label:has(+ :is(input, select):required:invalid) {color:#a01e1e}
