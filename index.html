@@ -37,7 +37,8 @@
 <div><label for="sex">Sex used by model</label><select id="sex" required><option value="">Select</option><option value="men">Male</option><option value="women">Female</option></select></div>
 <div><label for="age">Age (years)</label><input type="number" id="age" min="30" max="79" step="1" required></div>
 </div>
-<div class="pair"><div><label for="total">Total-C (mmol/L)</label><input type="number" id="total" min="0.01" max="30" step="0.01" required></div><div><label for="hdl">HDL-C (mmol/L)</label><input type="number" id="hdl" min="0.01" max="15" step="0.01" required></div></div>
+<div class="pair"><div><label for="total">Total-C (mmol/L)</label><input type="number" id="total" min="0.01" max="30" step="0.01" required></div><div><label for="hdl">HDL-C (mmol/L)</label><input type="number" id="hdl" min="0.01" max="15" step="0.01" required aria-describedby="hdl-cutoffs"></div></div>
+<p class="hint" id="hdl-cutoffs">Low HDL-C (HOPE-3): &lt;1.0 mmol/L for men and &lt;1.3 mmol/L for women. <a class="source" href="https://doi.org/10.1056/NEJMoa1600176" target="_blank" rel="noreferrer" aria-label="See source for HOPE-3 HDL-C cutoffs">see source</a></p>
 <div class="pair"><div><label for="ldl">LDL-C (mmol/L)</label><input type="number" id="ldl" min="0" max="30" step="0.01" ></div><div><label for="apob">ApoB (g/L)</label><input type="number" id="apob" min="0.01" max="5" step="0.01" ></div></div>
 <p class="hint">LDL-C and ApoB are optional. Non-HDL-C is calculated from total-C and HDL-C.</p>
 <div class="pair"><div><label for="sbp">Systolic BP (mmHg)</label><input type="number" id="sbp" min="50" max="300" step="1" required></div><fieldset class="yes-no"><legend>BP treated</legend><div class="yes-no-options"><label><input type="radio" name="treated" value="yes" required> Yes</label><label><input type="radio" name="treated" value="no" required> No</label></div></fieldset></div>
@@ -55,7 +56,6 @@
 <div class="factor"><label><input id="dmcomp" type="checkbox" style="width:auto"> Diabetes duration ≥15 years or microvascular complications</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2022/07/2022-Lipids-Gui-PG-EN.pdf#page=13" target="_blank" rel="noreferrer" aria-label="See source for Diabetes duration and microvascular complications">see source</a></div>
 <p class="hint">These factors guide the statin discussion. The Framingham points come from the standard risk factors above. <a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for intermediate-risk factors and risk modifiers">see source</a></p>
 <div class="factor"><label><input id="hypertension" type="checkbox" style="width:auto"> Hypertension if not already captured by BP treatment</label></div>
-<p class="hint">Low HDL-C is checked from the entered value using HOPE-3 cutoffs: &lt;1.0 mmol/L for men and &lt;1.3 mmol/L for women. <a class="source" href="https://doi.org/10.1056/NEJMoa1600176" target="_blank" rel="noreferrer" aria-label="See source for HOPE-3 HDL-C cutoffs">see source</a></p>
 <div class="factor"><label><input id="impaired-glucose" type="checkbox" style="width:auto"> Impaired fasting glucose</label></div>
 <div class="factor"><label><input id="high-waist" type="checkbox" style="width:auto" aria-describedby="waist-thresholds"> Increased waist circumference</label></div>
 <p class="hint" id="waist-thresholds">Common Canadian adult cutoffs: men ≥102 cm, women ≥88 cm. Lower cutoffs may apply depending on ethnicity. <a class="source" href="https://obesitycanada.ca/wp-content/uploads/2025/03/6-Canadian-Adult-Obesity-CPG-Obesity-Assessment.pdf#page=5" target="_blank" rel="noreferrer" aria-label="See source for waist circumference cutoffs">see source</a></p>
@@ -94,7 +94,7 @@
 <footer>
 <p>Calculations run on this device. The page does not save or transmit your entries. Use at your own risk. This is not a substitute for medical advice or expertise.</p>
 <p>Sources · <a href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf">October 2026 CCS clinical tool</a> · <a href="https://ccs.ca/wp-content/uploads/2024/04/FRS_eng_2024_FNL2-1.pdf">CCS Framingham worksheet</a> · <a href="https://ccs.ca/guideline/2021-lipids/chapter-3-overview-of-the-management-of-dyslipidemia-in-primary-prevention/">CCS lipid guidance</a> · <a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/">Framingham hard coronary heart disease model</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T01:20:57.584Z">Dec 11, 2026, 18:20 MST</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T01:21:45.060Z">Dec 11, 2026, 18:21 MST</time></p>
 </footer>
 </main>
 </div><script defer src="../common-calc-files/v1/export.js"></script>
