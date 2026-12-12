@@ -201,7 +201,7 @@ function riskText(risk) {
 const sources = {
   frs:"https://ccs.ca/wp-content/uploads/2024/04/FRS_eng_2024_FNL2-1.pdf",
   coronary:"https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/",
-  primary:"https://ccs.ca/wp-content/uploads/2026/05/CCS-Clinical-Tool_v6.pdf",
+  primary:"https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2",
   lipid:"https://ccs.ca/guideline/2021-lipids/",
   secondary:"https://ccs.ca/guideline/2021-lipids/chapter-5-pico-questions-evidence-review-and-new-recommendations/",
   triglycerides:"https://ccs.ca/wp-content/uploads/2021/10/CCS-Dyslipidemia-At-A-Glance-.pdf",
@@ -255,10 +255,20 @@ function renderGuidance(p, c) {
   const severe = p.ldl >= 5 || nonHdl >= 5.8 || p.apob >= 1.45;
   const elevated = p.ldl >= 3.5 || nonHdl >= 4.2 || p.apob >= 1.05;
   const diabetesIndication = p.diabetes && (p.age >= 40 || dmcomp);
-  const ageRisk = p.age >= (p.sex === "men" ? 50 : 60) && (p.smoking || p.treated);
-  const knownModifier = modifier || p.history === "yes";
+  const ageRisk = p.age >= (p.sex === "men" ? 50 : 60) &&
+    (p.smoking || p.treated || c.hypertension || p.hdl < (p.sex === "men" ? 1.0 : 1.3) ||
+     c.impairedGlucose || c.highWaist);
+  const elevatedLpa = c.lpa >= (c.lpaUnit === "mg/dL" ? 50 : 100);
+  const knownModifier = modifier || p.history === "yes" || elevatedLpa || c.cac > 0 || c.hscrp >= 2;
+  const onStatin = maxStatin || c.onStatin;
+  const intermediate = band === 2 && (elevated || knownModifier || ageRisk);
+  const lowWithElevatedLipids = band === 1 && elevated;
+  const statinIndicated = severe || fh || aaa || ckd || diabetesIndication;
+  const thresholdReached = p.ldl >= 2 || nonHdl > 2.6 || p.apob >= .8;
   const entries = [];
-  if (disease) {
+  if (c.pregnancy) {
+    entries.push(["Consider specialist input before applying lipid-lowering recommendations during pregnancy, while breastfeeding, or when planning pregnancy.", sources.primary]);
+  } else if (disease) {
     entries.push(["Established ASCVD · use a high-intensity statin or the maximally tolerated dose.", sources.secondary]);
     if (maxStatin && (p.ldl >= 1.8 || nonHdl >= 2.4 || p.apob >= 0.70)) {
       entries.push(["The entered lipids meet a secondary-prevention intensification threshold. Add ezetimibe and/or a PCSK9 inhibitor according to recurrent-event risk.", sources.secondary]);
@@ -270,32 +280,39 @@ function renderGuidance(p, c) {
     if (severe) entries.push(["Lipid level reaches the CCS statin-indicated threshold (LDL-C ≥5.0 mmol/L, non-HDL-C ≥5.8 mmol/L or ApoB ≥1.45 g/L). Assess for familial hypercholesterolemia if untreated.", sources.primary]);
     if (ckd) entries.push(["CCS-qualifying non-dialysis CKD · statin indicated independently of the FRS.", sources.primary]);
     if (diabetesIndication) entries.push(["Diabetes meets a CCS statin-indicated criterion.", sources.primary]);
-    const independent = severe || fh || aaa || ckd || diabetesIndication;
-    const intermediate = band === 2 && (elevated || knownModifier || ageRisk);
-    const lowDiscussion = band === 1 && elevated;
-    if (!independent) {
+    if (!statinIndicated) {
       if (p.age < 40) entries.push(["Routine CCS risk-based treatment assessment starts at age 40. Review statin-indicated conditions and individual modifiers.", sources.primary]);
       else if (band === 3) entries.push(["High FRS · CCS recommends a statin.", sources.primary]);
       else if (intermediate) entries.push(["Intermediate FRS with qualifying lipid levels or risk modifiers · CCS recommends a statin.", sources.primary]);
       else if (band === 2) entries.push(["Intermediate FRS · check LDL-C ≥3.5 mmol/L, non-HDL-C ≥4.2 mmol/L, ApoB ≥1.05 g/L, and other qualifying risk factors or modifiers before deciding on a statin.", sources.primary]);
-      else if (lowDiscussion) entries.push(["FRS 5% to <10% with elevated lipids · discuss a statin, particularly if other risk modifiers are present.", sources.primary]);
+      else if (lowWithElevatedLipids) entries.push(["FRS 5% to <10% with qualifying lipid levels · CCS recommends offering a statin through shared decision-making, especially with additional risk modifiers.", sources.primary]);
       else if (band !== null) entries.push(["Low FRS · focus on health behaviours and assess for additional risk modifiers or statin-indicated conditions.", sources.primary]);
       else entries.push(["Review prevention options individually outside the calculator’s CCS age range.", sources.primary]);
     }
     if (maxStatin && fh && (p.ldl >= 2.5 || nonHdl >= 3.2 || p.apob >= .85)) {
       entries.push(["On maximally tolerated statin therapy, the entered values meet an FH-specific threshold for treatment intensification. Review the CCS FH pathway.", sources.triglycerides]);
     }
-    if (maxStatin && !fh && (independent || (p.age >= 40 && (band === 3 || intermediate || lowDiscussion))) &&
-        (p.ldl >= 2 || nonHdl > 2.6 || p.apob >= .8)) {
-      entries.push(["Discuss add-on therapy, generally ezetimibe first, if intensification is appropriate on maximally tolerated statin therapy.", sources.primary]);
+    if (maxStatin && !fh && thresholdReached) {
+      entries.push(["On a maximally tolerated statin, the entered lipids meet a primary-prevention add-on threshold. Discuss ezetimibe first or a bile acid sequestrant as an alternative.", sources.primary]);
+      entries.push(["Consider specialist input if lipid lowering remains inadequate or statin intolerance limits treatment.", sources.primary]);
     }
+    if (!onStatin && !statinIndicated && p.age >= 40 && p.age <= 75 &&
+        band !== 3 && !intermediate && !lowWithElevatedLipids) {
+      entries.push(["If a statin is not indicated after reviewing the remaining risk factors, reassess every five years through age 75.", sources.primary]);
+    }
+    if (onStatin && !fh && tg > 1.5 && p.ldl < 2) {
+      entries.push(["Consider specialist input if triglycerides remain elevated despite reaching the LDL-C threshold.", sources.primary]);
+    }
+    if (c.statinConcern) entries.push(["Consider specialist input for reluctance to start or continue indicated statin therapy, or for intolerance that prevents adequate lipid lowering.", sources.primary]);
   }
-  if (tg >= 10) entries.push(["Triglycerides ≥10 mmol/L · assess secondary causes and address pancreatitis risk. Consider a fibrate.", sources.triglycerides]);
-  else if (maxStatin && tg >= 1.5 && tg <= 5.6 && (disease || (p.diabetes && p.age >= 50))) {
+  if (tg >= 10) entries.push(["Triglycerides ≥10 mmol/L · assess secondary causes and address pancreatitis risk." + (c.pregnancy ? "" : " Consider a fibrate."), sources.triglycerides]);
+  else if (!c.pregnancy && maxStatin && tg >= 1.5 && tg <= 5.6 && (disease || (p.diabetes && p.age >= 50))) {
     entries.push(["Assess eligibility for prescription icosapent ethyl with triglycerides 1.5–5.6 mmol/L on statin therapy. For primary prevention, confirm medication-treated diabetes and an additional qualifying risk factor.", sources.secondary]);
   }
   if (tg > 1.5) entries.push(["With triglycerides >1.5 mmol/L, prefer non-HDL-C or ApoB for assessing atherogenic burden.", sources.primary]);
-  entries.push(["Discuss heart-healthy eating, physical activity and smoking cessation as applicable. Measure Lp(a) once in adulthood if it has not been checked.", sources.primary]);
+  if (onStatin) entries.push(["Repeat the lipid profile to assess response to statin treatment.", sources.primary]);
+  entries.push(["Discuss heart-healthy eating, physical activity and smoking cessation as applicable.", sources.primary]);
+  if (!Number.isFinite(c.lpa)) entries.push(["Measure Lp(a) once in adulthood if it has not been checked.", sources.primary.replace("#page=2", "#page=1")]);
   setItems("guidance", entries);
   const colours = ["#FFD6D6","#FFDBD0","#FFD1A3","#FFE8B8"];
   byId("guidelines").style.backgroundColor = tg >= 10 ? "#DDE1E3"
@@ -361,7 +378,13 @@ function calculate() {
       disease, band, nonHdl, fh:byId("fh").checked, aaa:byId("aaa").checked,
       ckd:byId("ckd").checked, dmcomp:byId("dmcomp").checked,
       diabetesTrial:p.diabetes && p.age >= 40 && p.age <= 75 && byId("cards").checked,
-      modifier:byId("modifier").checked, maxStatin:byId("maxstatin").checked, tg:numeric("tg")
+      modifier:byId("modifier").checked, maxStatin:byId("maxstatin").checked, tg:numeric("tg"),
+      hypertension:byId("hypertension")?.checked,
+      impairedGlucose:byId("impaired-glucose")?.checked, highWaist:byId("high-waist")?.checked,
+      lpa:byId("lpa")?.valueAsNumber, lpaUnit:byId("lpa-unit")?.value,
+      cac:byId("cac")?.valueAsNumber, hscrp:byId("hscrp")?.valueAsNumber,
+      onStatin:byId("on-statin")?.checked, statinConcern:byId("statin-concern")?.checked,
+      pregnancy:byId("pregnancy")?.checked
     };
     renderNnt(context);
     renderGuidance(p, context);
