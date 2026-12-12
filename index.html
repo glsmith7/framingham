@@ -23,6 +23,16 @@
 <div class="layout">
 <form class="card" id="form" autocomplete="off">
 <h2>Risk factors</h2>
+<details class="clinical">
+<summary>CCS screening checklist</summary>
+<ul>
+<li>Offer lipid screening after age 40, to postmenopausal women, and earlier in groups at increased risk, including South Asian and Indigenous people.</li>
+<li>Consider screening at any age with premature CVD or dyslipidemia in the family, hypertension, current smoking, BMI ≥30, inflammatory disease, HIV, erectile dysfunction, COPD, prior hypertensive disorder of pregnancy, or physical signs of dyslipidemia.</li>
+<li>Check history and exam, a lipid profile, fasting glucose or A1c, and Lp(a) once in adulthood. Consider ApoB or, in patients with diabetes, hypertension or eGFR &lt;60 mL/min/1.73 m², urine ACR.</li>
+<li>Assess statin indications independently of FRS in established ASCVD, qualifying AAA or CKD, familial hypercholesterolemia, qualifying diabetes, or severe lipid elevation.</li>
+</ul>
+<a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=1" target="_blank" rel="noreferrer" aria-label="See source for CCS screening and statin-indicated conditions">see source</a>
+</details>
 <div class="pair">
 <div><label for="sex">Sex used by model</label><select id="sex" required><option value="">Select</option><option value="men">Male</option><option value="women">Female</option></select></div>
 <div><label for="age">Age (years)</label><input type="number" id="age" min="30" max="79" step="1" required></div>
@@ -43,8 +53,24 @@
 <div class="factor"><label><input id="ckd" type="checkbox" style="width:auto"> CCS-qualifying non-dialysis CKD</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2022/07/2022-Lipids-Gui-PG-EN.pdf#page=13" target="_blank" rel="noreferrer" aria-label="See source for CCS-qualifying non-dialysis CKD">see source</a></div>
 <div class="factor"><label><input id="cards" type="checkbox" style="width:auto"> Type 2 diabetes with a CARDS risk factor (hypertension, smoking, retinopathy or albuminuria)</label> <a class="source" href="https://pubmed.ncbi.nlm.nih.gov/15325833/" target="_blank" rel="noreferrer" aria-label="See source for CARDS trial risk factors">see source</a></div>
 <div class="factor"><label><input id="dmcomp" type="checkbox" style="width:auto"> Diabetes duration ≥15 years or microvascular complications</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2022/07/2022-Lipids-Gui-PG-EN.pdf#page=13" target="_blank" rel="noreferrer" aria-label="See source for Diabetes duration and microvascular complications">see source</a></div>
-<div class="factor"><label><input id="modifier" type="checkbox" style="width:auto"> Other qualifying CCS risk modifier</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2026/05/CCS-Clinical-Tool_v6.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for Other qualifying CCS risk modifiers">see source</a></div>
-<div class="factor"><label><input id="maxstatin" type="checkbox" style="width:auto"> Lipids measured on maximally tolerated statin</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2026/05/CCS-Clinical-Tool_v6.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for Maximally tolerated statin and add-on therapy">see source</a></div>
+<p class="hint">These factors guide the statin discussion. The Framingham points come from the standard risk factors above. <a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for intermediate-risk factors and risk modifiers">see source</a></p>
+<div class="factor"><label><input id="hypertension" type="checkbox" style="width:auto"> Hypertension if not already captured by BP treatment</label></div>
+<p class="hint">Low HDL-C is checked from the entered value using HOPE-3 cutoffs: &lt;1.0 mmol/L for men and &lt;1.3 mmol/L for women. <a class="source" href="https://doi.org/10.1056/NEJMoa1600176" target="_blank" rel="noreferrer" aria-label="See source for HOPE-3 HDL-C cutoffs">see source</a></p>
+<div class="factor"><label><input id="impaired-glucose" type="checkbox" style="width:auto"> Impaired fasting glucose</label></div>
+<div class="factor"><label><input id="high-waist" type="checkbox" style="width:auto"> Increased waist circumference</label></div>
+<div class="pair">
+<div><label for="lpa">Lp(a), optional</label><input id="lpa" type="number" min="0" step="any"></div>
+<div><label for="lpa-unit">Lp(a) units</label><select id="lpa-unit"><option value="nmol/L">nmol/L</option><option value="mg/dL">mg/dL</option></select></div>
+</div>
+<div class="pair">
+<div><label for="cac">Coronary artery calcium (AU)</label><input id="cac" type="number" min="0" step="any"></div>
+<div><label for="hscrp">hsCRP (mg/L)</label><input id="hscrp" type="number" min="0" step="any"></div>
+</div>
+<div class="factor"><label><input id="modifier" type="checkbox" style="width:auto"> Other qualifying CCS risk modifier</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for Other qualifying CCS risk modifiers">see source</a></div>
+<div class="factor"><label><input id="on-statin" type="checkbox" style="width:auto"> Currently taking a statin</label></div>
+<div class="factor"><label><input id="statin-concern" type="checkbox" style="width:auto"> Reluctance to take an indicated statin, or intolerance limiting treatment</label></div>
+<div class="factor"><label><input id="pregnancy" type="checkbox" style="width:auto"> Pregnant, breastfeeding, or planning pregnancy</label></div>
+<div class="factor"><label><input id="maxstatin" type="checkbox" style="width:auto"> Lipids measured on maximally tolerated statin</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf#page=2" target="_blank" rel="noreferrer" aria-label="See source for Maximally tolerated statin and add-on therapy">see source</a></div>
 <div class="factor"><label for="tg">Triglycerides (mmol/L, optional)</label> <a class="source" href="https://ccs.ca/wp-content/uploads/2021/10/CCS-Dyslipidemia-At-A-Glance-.pdf" target="_blank" rel="noreferrer" aria-label="See source for Triglyceride thresholds">see source</a></div><input id="tg" type="number" min="0.01" max="100" step="0.01">
 </details>
 <div class="actions"><button type="submit">Calculate</button><button type="reset">Clear</button></div>
@@ -66,11 +92,11 @@
 <section class="card" id="guidelines" aria-labelledby="guidelines-label" hidden><h2 id="guidelines-label">CCS lipid guidelines</h2><ul id="guidance"></ul></section></div></div>
 <footer>
 <p>Calculations run on this device. The page does not save or transmit your entries. Use at your own risk. This is not a substitute for medical advice or expertise.</p>
-<p>Sources · <a href="https://ccs.ca/wp-content/uploads/2024/04/FRS_eng_2024_FNL2-1.pdf">CCS Framingham worksheet</a> · <a href="https://ccs.ca/guideline/2021-lipids/chapter-3-overview-of-the-management-of-dyslipidemia-in-primary-prevention/">CCS lipid guidance</a> · <a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/">Framingham hard coronary heart disease model</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-07T05:02:05.190Z">Dec 6, 2026, 22:02 MST</time></p>
+<p>Sources · <a href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf">October 2026 CCS clinical tool</a> · <a href="https://ccs.ca/wp-content/uploads/2024/04/FRS_eng_2024_FNL2-1.pdf">CCS Framingham worksheet</a> · <a href="https://ccs.ca/guideline/2021-lipids/chapter-3-overview-of-the-management-of-dyslipidemia-in-primary-prevention/">CCS lipid guidance</a> · <a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/">Framingham hard coronary heart disease model</a></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T00:55:07.926Z">Dec 11, 2026, 17:55 MST</time></p>
 </footer>
 </main>
 </div><script defer src="../common-calc-files/v1/export.js"></script>
-<script defer src="./calculator.js"></script></body></html>
+<script defer src="./calculator.js?v=d1e2262"></script></body></html>
 
 
