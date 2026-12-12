@@ -10,6 +10,7 @@
 .clinical .factor label {display:inline}
 
 .pair {margin-top:12px}
+.pair-bottom {align-items:end}
 .pair > div {min-width:0}
 input {min-width:0}
 #category {font-weight:700}
