@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Framingham risk and cholesterol calculator</title>
 <link rel="stylesheet" href="../common-calc-files/v1/shared.css">
-<link rel="stylesheet" href="./calculator.css?v=b862628"><script defer src="../common-calc-files/v1/navigation.js?v=09d168a"></script>
+<link rel="stylesheet" href="./calculator.css?v=cd16d8e"><script defer src="../common-calc-files/v1/navigation.js?v=09d168a"></script>
 </head>
 <body><div class="calculator-shell">
 <nav class="calculator-menu card" aria-labelledby="calculator-menu-title">
@@ -40,8 +40,8 @@
 <div class="pair"><div><label for="total">Total-C (mmol/L)</label><input type="number" id="total" min="0.01" max="30" step="0.01" required></div><div><label for="hdl">HDL-C (mmol/L)</label><input type="number" id="hdl" min="0.01" max="15" step="0.01" required></div></div>
 <div class="pair"><div><label for="ldl">LDL-C (mmol/L)</label><input type="number" id="ldl" min="0" max="30" step="0.01" ></div><div><label for="apob">ApoB (g/L)</label><input type="number" id="apob" min="0.01" max="5" step="0.01" ></div></div>
 <p class="hint">LDL-C and ApoB are optional. Non-HDL-C is calculated from total-C and HDL-C.</p>
-<div class="pair"><div><label for="sbp">Systolic BP (mmHg)</label><input type="number" id="sbp" min="50" max="300" step="1" required></div><div><label for="treated">BP treated</label><select id="treated" required><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select></div></div>
-<div class="pair"><div><label for="smoking">Current smoker</label><select id="smoking" required><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="diabetes">Diabetes</label><select id="diabetes" required><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select></div></div>
+<div class="pair"><div><label for="sbp">Systolic BP (mmHg)</label><input type="number" id="sbp" min="50" max="300" step="1" required></div><fieldset class="yes-no"><legend>BP treated</legend><div class="yes-no-options"><label><input type="radio" name="treated" value="yes" required> Yes</label><label><input type="radio" name="treated" value="no" required> No</label></div></fieldset></div>
+<div class="pair"><fieldset class="yes-no"><legend>Current smoker</legend><div class="yes-no-options"><label><input type="radio" name="smoking" value="yes" required> Yes</label><label><input type="radio" name="smoking" value="no" required> No</label></div></fieldset><fieldset class="yes-no"><legend>Diabetes</legend><div class="yes-no-options"><label><input type="radio" name="diabetes" value="yes" required> Yes</label><label><input type="radio" name="diabetes" value="no" required> No</label></div></fieldset></div>
 <div><label for="history">Premature CVD in a first-degree relative</label><select id="history" ><option value="">Unknown</option><option value="no">No</option><option value="yes">Yes</option></select></div>
 <p class="hint">Before age 55 in a male relative or 65 in a female relative.</p>
 <label for="disease">Established atherosclerotic disease</label>
@@ -93,10 +93,10 @@
 <footer>
 <p>Calculations run on this device. The page does not save or transmit your entries. Use at your own risk. This is not a substitute for medical advice or expertise.</p>
 <p>Sources · <a href="https://ccs.ca/wp-content/uploads/2026/10/CCS-Primary-Prevention-Clinical-Tool_Oct-2026.pdf">October 2026 CCS clinical tool</a> · <a href="https://ccs.ca/wp-content/uploads/2024/04/FRS_eng_2024_FNL2-1.pdf">CCS Framingham worksheet</a> · <a href="https://ccs.ca/guideline/2021-lipids/chapter-3-overview-of-the-management-of-dyslipidemia-in-primary-prevention/">CCS lipid guidance</a> · <a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/">Framingham hard coronary heart disease model</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T01:11:05.938Z">Dec 11, 2026, 18:11 MST</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T01:12:11.008Z">Dec 11, 2026, 18:12 MST</time></p>
 </footer>
 </main>
 </div><script defer src="../common-calc-files/v1/export.js"></script>
-<script defer src="./calculator.js?v=2442b89"></script></body></html>
+<script defer src="./calculator.js?v=891bec2"></script></body></html>
 
 
