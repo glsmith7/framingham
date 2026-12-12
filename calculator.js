@@ -350,7 +350,7 @@ function resetResults() {
 
 const form = byId("form");
 const numeric = id => byId(id).valueAsNumber;
-const flag = id => byId(id).value === "yes";
+const flag = name => form.elements.namedItem(name).value === "yes";
 
 function calculate() {
   resetResults();
