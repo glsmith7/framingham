@@ -399,9 +399,8 @@ function calculate() {
   }
 }
 
-const guidelineCheckbox = "#guideline-factors input[type=checkbox]";
-form.addEventListener("input", event => {
-  if (event.target.matches(guidelineCheckbox) && form.checkValidity()) {
+form.addEventListener("input", () => {
+  if (form.checkValidity()) {
     form.requestSubmit();
   } else {
     resetResults();
@@ -411,12 +410,6 @@ form.addEventListener("reset", resetResults);
 form.addEventListener("submit", event => {
   event.preventDefault();
   calculate();
-});
-form.addEventListener("focusout", event => {
-  if (event.target.matches("input, select") &&
-      !event.target.matches(guidelineCheckbox) &&
-      !event.relatedTarget?.matches('button[type="submit"], button[type="reset"]') &&
-      form.checkValidity()) form.requestSubmit();
 });
 byId("results").addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a") {
